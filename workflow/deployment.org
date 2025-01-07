@@ -1,0 +1,39 @@
+#+title: Deployment
+Use `bb tasks` to deploy Hephaistox app
+* Create a local change
+** Connect projects locally
+#+BEGIN_SRC shell
+bb push auto-build local
+#+END_SRC
+** Propose modification
+*** Work locally
+Creates a branch, modify your code
+*** Commit
+*** Test code
+#+BEGIN_SRC shell
+bb bp
+bb gha
+#+END_SRC
+* A change
+** Propose modification
+*** Push
+*** Merge branch
+*** Locally update main branch
+*** Optional test documentation
+#+BEGIN_SRC shell
+bb docs -t "X.X.X" -m "message" -v
+#+END_SRC
+*** Discover current tag
+Execute has been merged,
+#+BEGIN_SRC shell
+git tag -l --format='%(contents:subject)' --sort=-creatordate | head -n 1
+#+END_SRC
+*** Conclusion
+You end up with a commit on main branch
+** Optional - Create a version
+*** Conclusion
+You end up with a commit on main branch, and a "last" tag on that branch
+** Documentation
+#+BEGIN_SRC shell
+bb docs -t "X.X.X" -m "message" -v
+#+END_SRC

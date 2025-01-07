@@ -1,0 +1,35 @@
+#+title: New project creation
+These are the steps done to start a new project * auto-core :
+* [ ] copy a similar project `cp -fr auto_build auto_core`
+* [ ] delete unrelated files, e.g.:
+`rm -fr .git .cpcache .DS_store src/* test/* env/* docs/* target .shadow-cljs node-modules`
+* [ ] open emacs, create the projectile entry to manage the scope
+* [ ] Replace all previous project name with new one
+** Except in bb.edn
+** Change descriptions in `deps.edn`codox alias,
+* [ ] Update secrets in organization to allow this project to access
+** https://github.com/organizations/hephaistox/settings/secrets/actions
+* On github
+** [ ] Create project
+** [ ] Social preview. Upload an image
+** [ ] Enable wikis, Discussions, Remove projects
+** [ ] Pull requests "allow rebase merging" only
+** [ ] Automatically delete head branches set to true
+** [ ] In pages, Deploy from a branch, Branch gh-pages, save
+** Create the wiki
+* Locally
+** git init
+** [ ] The first files are turned into an "Init" commit
+** git push --set-upstream origin main
+** [ ] git switch -c gh-pages
+** rm -fr *
+** rm .nrepl-port .stylelintrc.json .gitignore .zprintrc
+** rm -fr .github .cpcache .shadow-cljs
+** Remove deps in `deps.edn`
+* [ ] Creates wiki:
+** In directory docs
+** git clone git@github.com:hephaistox/auto-core.wiki.git wiki
+** it is already in .gitignore so it won't appear in your master project
+* [ ] Shadow-cljs
+** [ ] Check existence and content of package.json
+** [ ] Execute npm install --save-dev shadow-cljs

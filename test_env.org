@@ -1,0 +1,11 @@
+#+title: Test environments
+
+There are four different test environments:
+** Development environment - dev
+Where the developpers execute the code, with some prerequisite for the developper
+** Production ready environment - devprod
+A development environment with final version of the code and setup: code compiled with optimization, no development tooling, setup files, production database, ...
+** Local acceptance - la
+To test the code as close as possible from the production, but no effect on final user
+** Production environment - prod
+Impacting users

@@ -1,0 +1,16 @@
+#+title: REPL
+There are more than 3 ways to launch a REPL.
+* Production REPL
+`auto-core`'s [[https://nrepl.org/nrepl/index.html][nrepl.server]] provides a remote REPL. A production remote project can call the  XXXX of `auto-core` project.
+Note that refactor and cider piggieback are not provided in that case, as you don't know what technology the remote user may use, and the need for such features is not necessary in production.
+* Jackin
+You can jackin the project direclty from your IDE. Don't forget to add alias REPL to include `repl` source paths.
+* Start a terminal base REPL
+** Cider based REPL
+To launch a REPL from the terminal, call `bb repl`. For now, only the cider version is available.
+Don't forget to fill `.clojure/deps.edn` file in the `:aliases :cider-nrepl-deps` key with and their appropriate version, linked with your emacs version:
+- cider/cider-nrepl *:mvn{:version "XXX"},
+- cider/piggieback {:mvn/version "YYY"},
+- refactor-nrepl/refactor-nrepl *:mvn{:version "ZZZ"}}
+** Other repl
+To be defined
