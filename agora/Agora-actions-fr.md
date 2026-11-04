@@ -20,12 +20,32 @@ Le propriétaire de la `publication` ouverte déclare qu'elle répond à `object
 - `:not-the-owner` : qui agit n'est pas propriétaire de la publication ;
 - `:unknown-objection` : aucune objection n'a cet `:id` ;
 - `:objection-closed` : l'objection est déjà fermée ;
+- `:objection-canceled` : son auteur l'a annulée ;
 - `:not-the-target-owner` : qui agit n'est pas propriétaire de la version contestée ;
 - `:already-answered` : la publication répond déjà à l'objection ;
 - `:no-change` : la publication ne contient aucune version ultérieure du document contesté ;
 - `:rules-broken` : la réponse enfreint une règle.
 
 **Paramètres** : `:publication`, `:objection`
+
+## cancel-objection
+
+`agora.action.cancel-objection/cancel-objection`
+
+Annuler une objection : son auteur reprend une objection en attente, parce qu'il s'est trompé ou a été convaincu.
+
+L'objection reste visible, annulée : elle n'attend plus rien, et ne reçoit jamais de réaction. L'annulation ne change que l'objection : une publication ouverte qui déclare y répondre garde sa réponse, et la publier ensuite laisse l'objection annulée.
+
+L'auteur de l'`objection` en attente l'annule. Refuse avec :
+
+- `:not-logged-in`, `:unknown-user` : qui agit n'est pas un utilisateur ;
+- `:unknown-objection` : aucune objection n'a cet `:id` ;
+- `:not-the-owner` : qui agit n'a pas écrit l'objection ;
+- `:objection-closed` : l'objection a reçu sa réponse, une modification a donc été faite ;
+- `:objection-canceled` : l'objection est déjà annulée ;
+- `:rules-broken` : l'annulation enfreint une règle.
+
+**Paramètres** : `:objection`
 
 ## cancel-publication
 
@@ -276,6 +296,7 @@ Refuse avec :
 - `:unknown-objection` : aucune objection n'a cet `:id` ;
 - `:not-the-owner` : qui agit n'a pas écrit l'objection ;
 - `:objection-pending` : une majeure de l'objection attend encore sa réponse ;
+- `:objection-canceled` : son auteur a annulé sa dernière majeure, ce qui clôt la discussion ;
 - `:unknown-version` : aucune version publiée n'a cet `:id` ;
 - `:not-newer` : la version n'est pas ultérieure à celle que conteste la dernière majeure ;
 - `:unknown-reason` : le type de la version ne prédéfinit aucune objection avec cette `:reason` ;

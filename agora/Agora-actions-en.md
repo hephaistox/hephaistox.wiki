@@ -20,12 +20,35 @@ The owner of the open `publication` declares it answers `objection`. Refuses wit
 - `:not-the-owner`: who acts does not own the publication;
 - `:unknown-objection`: no objection has this `:id`;
 - `:objection-closed`: the objection is already closed;
+- `:objection-canceled`: its author canceled it;
 - `:not-the-target-owner`: who acts does not own the version contested;
 - `:already-answered`: the publication already answers the objection;
 - `:no-change`: the publication holds no later version of the document contested;
 - `:rules-broken`: the answer breaks a rule.
 
 **Parameters** : `:publication`, `:objection`
+
+## cancel-objection
+
+`agora.action.cancel-objection/cancel-objection`
+
+Canceling an objection: its author takes back a pending objection, mistaken or
+convinced.
+
+The objection stays visible, canceled: it awaits nothing any more, and is never reacted to.
+Canceling changes nothing but the objection: an open publication that declares to answer
+it keeps its answer, and publishing it later leaves the objection canceled.
+
+The author of the pending `objection` cancels it. Refuses with:
+
+- `:not-logged-in`, `:unknown-user`: who acts is no user;
+- `:unknown-objection`: no objection has this `:id`;
+- `:not-the-owner`: who acts did not write the objection;
+- `:objection-closed`: the objection was answered, so a change was made;
+- `:objection-canceled`: the objection is already canceled;
+- `:rules-broken`: the cancellation breaks a rule.
+
+**Parameters** : `:objection`
 
 ## cancel-publication
 
@@ -271,6 +294,7 @@ Refuses with:
 - `:unknown-objection`: no objection has this `:id`;
 - `:not-the-owner`: who acts did not write the objection;
 - `:objection-pending`: a major of the objection still awaits its answer;
+- `:objection-canceled`: its author canceled its latest major, closing the discussion;
 - `:unknown-version`: no published version has this `:id`;
 - `:not-newer`: the version is not later than the one the latest major contests;
 - `:unknown-reason`: the type of the version predefines no objection with this `:reason`;

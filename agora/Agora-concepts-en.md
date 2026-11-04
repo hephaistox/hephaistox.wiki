@@ -289,7 +289,10 @@ stays the one of its origin publication. As a publication, it has a language, a 
 owner and a **status**:
 
 - `:draft`: it awaits an answer;
-- `:closed`: it has been dealt with.
+- `:closed`: it has been dealt with;
+- `:canceled`: its author took it back. It stays visible, awaits nothing, and is never
+  reacted to: canceling closes the discussion. A publication that answers it leaves it
+  canceled.
 
 Any user may object. An objection is written in the language of the document it targets.
 

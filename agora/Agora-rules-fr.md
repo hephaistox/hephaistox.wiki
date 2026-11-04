@@ -22,13 +22,13 @@
 | `:publication/persons` | `agora.entity.publication` | l':id de chaque personne nommée est celui d'une personne |
 | `:publication/owner` | `agora.entity.publication` | une publication et chacun de ses documents appartiennent à un utilisateur ; le propriétaire d'un document est celui de la publication, ou un contributeur invité |
 | `:publication/contributors` | `agora.entity.publication` | un contributeur invité est un utilisateur |
-| `:objection/shape` | `agora.entity.objection` | une objection suit sa grammaire : type :objection, une langue, une majeure et pas de mineure, un titre, un texte, une :reason, un statut :draft ou :closed, un propriétaire, un seul {:id} visé, ses citations d'appui |
+| `:objection/shape` | `agora.entity.objection` | une objection suit sa grammaire : type :objection, une langue, une majeure et pas de mineure, un titre, un texte, une :reason, un statut :draft, :closed ou :canceled, un propriétaire, un seul {:id} visé, ses citations d'appui |
 | `:objection/owner` | `agora.entity.objection` | l'auteur d'une objection est un utilisateur |
 | `:objection/target` | `agora.entity.objection` | une objection désigne par son :id une version publiée d'un document, dans sa langue |
 | `:objection/reason` | `agora.entity.objection` | une objection invoque une objection que le type de sa cible prévoit, et ne cite que des documents des types qui peuvent l'appuyer |
 | `:objection/identity` | `agora.entity.objection` | l'identité (nom, langue, majeure) est unique ; les majeures vont de 1 à n ; une nouvelle majeure seulement après une fermée |
 | `:objection/answer` | `agora.entity.objection` | une réponse vise une objection connue, par une publication du propriétaire du document visé, qui le modifie |
-| `:objection/status` | `agora.entity.objection` | une objection est fermée exactement quand une publication fermée y répond |
+| `:objection/status` | `agora.entity.objection` | une objection fermée reçoit la réponse d'une publication fermée ; une objection en attente, non ; une objection annulée, peut-être |
 | `:lang/known` | `agora.value.lang` | un document et chacune de ses citations par tnlr sont dans une langue connue |
 | `:type/known` | `agora.value.type` | le type est pris dans la liste fermée |
 | `:type/described` | `agora.value.type` | chaque type qu'utilise un document est décrit par une définition type-<type>, dans la langue du document |

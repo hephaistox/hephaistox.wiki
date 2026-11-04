@@ -299,7 +299,8 @@ désigne reste celle de sa publication d'origine. Comme publication, elle a une 
 majeure, un propriétaire et un **statut** :
 
 - `:draft` : elle attend une réponse ;
-- `:closed` : elle a été traitée.
+- `:closed` : elle a été traitée ;
+- `:canceled` : son auteur l'a annulée. Elle reste visible, n'attend plus rien, et ne reçoit jamais de réaction : l'annuler clôt la discussion. Une publication qui y répond la laisse annulée.
 
 Tout utilisateur peut objecter. Une objection s'écrit dans la langue du document qu'elle
 vise.
