@@ -12,6 +12,7 @@
 | `:user/unique-provider-id` | `agora.entity.user` | an account at a provider opens one user only |
 | `:user/unique-name` | `agora.entity.user` | a user's name is unique among users, regardless of case and accents |
 | `:document/shape` | `agora.entity.document` | a document follows its grammar: id, identity, owner, title, text, citations and publication date |
+| `:document/vocabulary` | `agora.entity.document` | a type description, draft included, belongs to Agora |
 | `:publication/shape` | `agora.entity.publication` | a publication follows its grammar: type :publication, a text, a language, a major and no minor, a status, an owner, its contributors and documents |
 | `:publication/identity` | `agora.entity.publication` | the identity (name, language, major) is unique; the :id is unique among publications and documents |
 | `:publication/content` | `agora.entity.publication` | a publication holds only documents of its language, never a publication |
@@ -34,9 +35,9 @@
 | `:type/described` | `agora.value.type` | every type a document uses is described by a type-<type> definition, in the document's language |
 | `:type/text` | `agora.value.type` | a work has a credited author; any other document has a text |
 | `:version/minor` | `agora.value.version` | a minor is absent (draft: no :minor key) or an integer ≥ 0 |
-| `:version/described-types-published` | `agora.value.version` | type descriptions are published |
 | `:identity/unique` | `agora.value.identity` | the identity is unique among published versions; the :id is unique |
 | `:identity/minors` | `agora.value.identity` | the published minors of a major go from 0 to n, without gap |
+| `:identity/lineage-owner` | `agora.value.identity` | the versions of a major, drafts included, belong to the owner of its first published version |
 | `:citation/shape` | `agora.value.citation` | a citation is an {:id}, or a tnlr following its grammar (type, name, language, major) |
 | `:citation/links` | `agora.value.citation` | a link is complete (type:name:language@major or id:…) and every link is a citation |
 | `:citation/published-before` | `agora.value.citation` | a citation by tnlr only cites what was already published |

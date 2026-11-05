@@ -139,6 +139,31 @@ Refuses with:
 
 **Parameters** : `:publication`, `:draft`
 
+## edit-objection
+
+`agora.action.edit-objection/edit-objection`
+
+Editing an objection: its author changes what a pending objection says.
+
+What it says is replaced as a whole: title, text, reason, backing citations. Its name,
+language, major and the version it contests never change. Once a publication declares to
+answer it, it is frozen: the answer was prepared from what it said. To say something else,
+its author writes another objection.
+
+The author of the pending `objection` replaces what it says by `content`. Refuses with:
+
+- `:not-logged-in`, `:unknown-user`: who acts is no user;
+- `:unknown-objection`: no objection has this `:id`;
+- `:not-the-owner`: who acts did not write the objection;
+- `:objection-closed`, `:objection-canceled`: the objection is no longer pending;
+- `:objection-answered`: a publication declares to answer it;
+- `:unknown-reason`: the type of the version contested predefines no objection with this
+  `:reason`;
+- `:invalid-backing`: a citation backing it is of a type the reason does not admit;
+- `:rules-broken`: the objection breaks a rule.
+
+**Parameters** : `:objection`, `:content`
+
 ## edit-publication
 
 `agora.action.edit-publication/edit-publication`
@@ -157,6 +182,31 @@ The owner of the open `publication` replaces what it says by `content`. Refuses 
 - `:rules-broken`: the publication breaks a rule.
 
 **Parameters** : `:publication`, `:content`
+
+## erase-account
+
+`agora.action.erase-account/erase-account`
+
+Erasing an account: a user has their person and their account deleted.
+
+What they wrote does not disappear: it is reattributed to Anonymus, one shared person, so
+what survives groups every erased person together and identifies none. Their publications,
+documents, objections, places as contributor and the works credited to them all go to
+Anonymus. Only the attribution changes, never what is written: this is the one action
+changing what others hold, the drafts they wrote in others' publications, because the law
+asks it.
+
+Their timestamps are removed: a proof of anteriority only serves the person claiming it,
+and its hash holds their id. Their publications still open are canceled: nobody would
+ever publish them.
+
+Who acts erases their account. Refuses with:
+
+- `:not-logged-in`, `:unknown-user`: who acts is no user;
+- `:reserved-account`: who acts is Anonymus;
+- `:rules-broken`: the erasure breaks a rule.
+
+**Parameters** : 
 
 ## invite-contributor
 
@@ -339,6 +389,7 @@ Who acts takes `name`. Refuses with:
 
 - `:not-logged-in`, `:unknown-user`: who acts is no user;
 - `:name-taken`: another user has that name, regardless of case and accents;
+- `:reserved-account`: the name is Anonymus's;
 - `:rules-broken`: the name breaks a rule.
 
 **Parameters** : `:name`
@@ -374,7 +425,8 @@ Someone without an account signs up: a person, and the user that is its account.
 `by` is `:anonymous`; its parameters are `{:id :name :provider :provider-id}`. Refuses
 with `:already-logged-in` when someone is logged in: one signs up before having an
 account. Refuses with `:already-signed-up` when a user already has this account: the
-same provider and `:provider-id`.
+same provider and `:provider-id`. Refuses with `:reserved-account` for the name or the
+login of Anonymus.
 
 **Parameters** : `:id`, `:name`, `:provider`, `:provider-id`
 
@@ -431,7 +483,10 @@ draft to it.
 
 The draft takes the language of the publication. It has no minor yet: no `:minor` key. Its owner is who
 writes it. It is a new document (major 1), a new version of a document (one of its majors,
-for a minor), or its next major (a breaking change).
+for a minor), or its next major (a breaking change). A new minor is for the owner of the
+major only, so nobody changes what citers of another's major read; anyone may write the
+next major. The descriptions of the types are the exception: they belong to Agora, who alone
+writes their versions.
 
 Who acts writes `draft` in the open `publication`, as its owner or a contributor.
 Refuses with:
@@ -443,6 +498,9 @@ Refuses with:
 - `:id-taken`: a publication, a document or an objection already has the draft's `:id`;
 - `:already-in-publication`: the publication already holds a version of that document;
 - `:invalid-major`: the major is neither one of the document's nor the next;
+- `:not-the-lineage-owner`: the major is published already and owned by someone else: a
+  new minor is for its owner only, anyone may write the next major;
+- `:vocabulary-of-agora`: the draft describes a type, and who acts is not Agora;
 - `:rules-broken`: the draft breaks a rule, e.g. a link that is no citation.
 
 **Parameters** : `:publication`, `:draft`

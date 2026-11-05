@@ -136,6 +136,27 @@ Refuse avec :
 
 **Paramètres** : `:publication`, `:draft`
 
+## edit-objection
+
+`agora.action.edit-objection/edit-objection`
+
+Modifier une objection : son auteur change ce que dit une objection en attente.
+
+Ce qu'elle dit est remplacé en bloc : titre, texte, raison, citations d'appui. Son nom, sa langue, sa majeure et la version qu'elle conteste ne changent jamais. Dès qu'une publication déclare y répondre, elle est figée : la réponse a été préparée d'après ce qu'elle disait. Pour dire autre chose, son auteur écrit une autre objection.
+
+L'auteur de l'`objection` en attente remplace ce qu'elle dit par `content`. Refuse avec :
+
+- `:not-logged-in`, `:unknown-user` : qui agit n'est pas un utilisateur ;
+- `:unknown-objection` : aucune objection n'a cet `:id` ;
+- `:not-the-owner` : qui agit n'a pas écrit l'objection ;
+- `:objection-closed`, `:objection-canceled` : l'objection n'est plus en attente ;
+- `:objection-answered` : une publication déclare y répondre ;
+- `:unknown-reason` : le type de la version contestée ne prévoit aucune objection avec cette `:reason` ;
+- `:invalid-backing` : une citation d'appui est d'un type que la raison n'admet pas ;
+- `:rules-broken` : l'objection enfreint une règle.
+
+**Paramètres** : `:objection`, `:content`
+
 ## edit-publication
 
 `agora.action.edit-publication/edit-publication`
@@ -154,6 +175,24 @@ Le propriétaire de la `publication` ouverte remplace ce qu'elle dit par `conten
 - `:rules-broken` : la publication enfreint une règle.
 
 **Paramètres** : `:publication`, `:content`
+
+## erase-account
+
+`agora.action.erase-account/erase-account`
+
+Effacer un compte : un utilisateur fait supprimer sa personne et son compte.
+
+Ce qu'il a écrit ne disparaît pas : c'est réattribué à Anonymus, une seule personne partagée, si bien que ce qui reste regroupe toutes les personnes effacées et n'en identifie aucune. Ses publications, ses documents, ses objections, ses places de contributeur et les œuvres qui lui sont créditées passent toutes à Anonymus. Seule l'attribution change, jamais ce qui est écrit : c'est la seule action qui modifie ce que d'autres détiennent, les brouillons qu'il a écrits dans les publications des autres, parce que la loi le demande.
+
+Ses horodatages sont retirés : une preuve d'antériorité ne sert qu'à la personne qui la revendique, et son empreinte contient son id. Ses publications encore ouvertes sont annulées : personne ne les publierait jamais.
+
+Qui agit efface son compte. Refuse avec :
+
+- `:not-logged-in`, `:unknown-user` : qui agit n'est pas un utilisateur ;
+- `:reserved-account` : qui agit est Anonymus ;
+- `:rules-broken` : l'effacement enfreint une règle.
+
+**Paramètres** : 
 
 ## invite-contributor
 
@@ -343,6 +382,7 @@ Qui agit prend `name`. Refuse avec :
 
 - `:not-logged-in`, `:unknown-user` : qui agit n'est pas un utilisateur ;
 - `:name-taken` : un autre utilisateur a ce nom, sans tenir compte de la casse ni des accents ;
+- `:reserved-account` : ce nom est celui d'Anonymus ;
 - `:rules-broken` : le nom enfreint une règle.
 
 **Paramètres** : `:name`
@@ -379,7 +419,8 @@ Quelqu'un sans compte s'inscrit : une personne, et l'utilisateur qui est son com
 `by` vaut `:anonymous` ; ses paramètres sont `{:id :name :provider :provider-id}`. Refuse
 avec `:already-logged-in` quand quelqu'un est connecté : on s'inscrit avant d'avoir un
 compte. Refuse avec `:already-signed-up` quand un utilisateur a déjà ce compte : le
-même fournisseur et le même `:provider-id`.
+même fournisseur et le même `:provider-id`. Refuse avec `:reserved-account` pour le nom ou
+l'identifiant d'Anonymus.
 
 **Paramètres** : `:id`, `:name`, `:provider`, `:provider-id`
 
@@ -438,7 +479,7 @@ y ajoute un brouillon.
 Le brouillon prend la langue de la publication. Il n'a pas encore de mineure : pas de clé `:minor`.
 Son propriétaire est qui l'écrit. C'est un nouveau document (majeure 1), une nouvelle version d'un
 document (l'une de ses majeures, pour une mineure), ou sa majeure suivante (une modification
-incompatible).
+incompatible). Une nouvelle mineure est réservée au propriétaire de la majeure, pour que personne ne change ce que lisent ceux qui citent la majeure d'un autre ; n'importe qui peut écrire la majeure suivante. Les descriptions des types font exception : elles appartiennent à Agora, qui seul en écrit les versions.
 
 Qui agit écrit `draft` dans la `publication` ouverte, comme son propriétaire ou un contributeur.
 Refuse avec :
@@ -450,6 +491,8 @@ Refuse avec :
 - `:id-taken` : une publication, un document ou une objection a déjà l'`:id` du brouillon ;
 - `:already-in-publication` : la publication contient déjà une version de ce document ;
 - `:invalid-major` : la majeure n'est ni l'une de celles du document ni la suivante ;
+- `:not-the-lineage-owner` : la majeure est déjà publiée et appartient à quelqu'un d'autre : une nouvelle mineure est réservée à son propriétaire, n'importe qui peut écrire la majeure suivante ;
+- `:vocabulary-of-agora` : le brouillon décrit un type, et qui agit n'est pas Agora ;
 - `:rules-broken` : le brouillon enfreint une règle, par exemple un lien qui n'est pas une citation.
 
 **Paramètres** : `:publication`, `:draft`

@@ -363,7 +363,8 @@ It is taken from a closed list:
 Each type is described in agora itself, by a document of type `:definition` named
 `type-<type>`: `type-definition`, `type-article`, `type-work`… That document gives the
 meaning of the type, the phrase that opens its text and the way to contest it. The badge
-showing a document's type links to it.
+showing a document's type links to it. These descriptions are the vocabulary of agora: they
+belong to the user "Agora", who alone writes their versions.
 
 Each type is also defined as data, in `definitions`: its family, what it cites
 (`:inputs`), the phrase that opens its text (`:opening`), the default type of a document
@@ -792,14 +793,14 @@ and its objections.
 ```
 
 Every action takes it and returns its **changes**: per kind, the entities it creates and
-the entities it changes, each whole.
+the entities it changes, each whole, and the entities it deletes, by their `{:id}`.
 
 ```clojure
 {:created {:persons [...] :users [...]} :changed {:publications [...]}}
 ```
 
 `apply-changes` applies them: a created entity is added, a changed one replaces the
-entity with the same `:id`. It never changes the repository in place.
+entity with the same `:id`, a deleted one is removed. It never changes the repository in place.
 
 ### Goals
 
@@ -823,7 +824,8 @@ The empty repository, before anyone signs up: `empty-repository`. A sign-up retu
 ### Definition
 
 An **action** is what someone does in agora. It is a pure function of the repository, who
-acts (`by`) and its parameters, returning its changes: what it creates and what it changes.
+acts (`by`) and its parameters, returning its changes: what it creates, changes and
+deletes.
 
 ```clojure
 (f repository by parameters) ;=> {:created {:persons [...]} :changed {:publications [...]}}

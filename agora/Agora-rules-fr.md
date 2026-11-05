@@ -12,6 +12,7 @@
 | `:user/unique-provider-id` | `agora.entity.user` | un compte chez un fournisseur n'ouvre qu'un seul utilisateur |
 | `:user/unique-name` | `agora.entity.user` | le nom d'un utilisateur est unique parmi les utilisateurs, sans tenir compte de la casse ni des accents |
 | `:document/shape` | `agora.entity.document` | un document suit sa grammaire : id, identité, propriétaire, titre, texte, citations et date de publication |
+| `:document/vocabulary` | `agora.entity.document` | une description de type, brouillon compris, appartient à Agora |
 | `:publication/shape` | `agora.entity.publication` | une publication suit sa grammaire : type :publication, un texte, une langue, une majeure et pas de mineure, un statut, un propriétaire, ses contributeurs et ses documents |
 | `:publication/identity` | `agora.entity.publication` | l'identité (nom, langue, majeure) est unique ; l':id est unique parmi les publications et les documents |
 | `:publication/content` | `agora.entity.publication` | une publication ne contient que des documents de sa langue, jamais une publication |
@@ -34,9 +35,9 @@
 | `:type/described` | `agora.value.type` | chaque type qu'utilise un document est décrit par une définition type-<type>, dans la langue du document |
 | `:type/text` | `agora.value.type` | une œuvre a un auteur crédité ; tout autre document a un texte |
 | `:version/minor` | `agora.value.version` | une mineure est absente (brouillon : pas de clé :minor) ou un entier ≥ 0 |
-| `:version/described-types-published` | `agora.value.version` | les descriptions de types sont publiées |
 | `:identity/unique` | `agora.value.identity` | l'identité est unique parmi les versions publiées ; l':id est unique |
 | `:identity/minors` | `agora.value.identity` | les mineures publiées d'une majeure vont de 0 à n, sans trou |
+| `:identity/lineage-owner` | `agora.value.identity` | les versions d'une majeure, brouillons compris, appartiennent au propriétaire de sa première version publiée |
 | `:citation/shape` | `agora.value.citation` | une citation est un {:id}, ou un tnlr qui suit sa grammaire (type, nom, langue, majeure) |
 | `:citation/links` | `agora.value.citation` | un lien est complet (type:nom:langue@majeure ou id:…) et chaque lien est une citation |
 | `:citation/published-before` | `agora.value.citation` | une citation par tnlr ne cite que ce qui était déjà publié |

@@ -373,7 +373,8 @@ discute. Il est pris dans une liste fermée :
 Chaque type est décrit dans agora même, par un document de type `:definition` nommé
 `type-<type>` : `type-definition`, `type-article`, `type-work`… Ce document donne le sens
 du type, la formule qui ouvre son texte et la façon de le contester. Le badge qui affiche
-le type d'un document renvoie vers lui.
+le type d'un document renvoie vers lui. Ces descriptions sont le vocabulaire
+d'agora : elles appartiennent à l'utilisateur « Agora », qui seul en écrit les versions.
 
 Chaque type est aussi défini comme donnée, dans `definitions` : sa famille, ce qu'il cite
 (`:inputs`), la formule qui ouvre son texte (`:opening`), le type par défaut d'un document
@@ -813,14 +814,14 @@ et ses objections.
 ```
 
 Chaque action le prend et renvoie ses **changements** : par sorte, les entités qu'elle crée
-et celles qu'elle modifie, chacune en entier.
+et celles qu'elle modifie, chacune en entier, et celles qu'elle supprime, par leur `{:id}`.
 
 ```clojure
 {:created {:persons [...] :users [...]} :changed {:publications [...]}}
 ```
 
 `apply-changes` les applique : une entité créée est ajoutée, une entité modifiée remplace
-celle qui a le même `:id`. Il ne modifie jamais le dépôt sur place.
+celle qui a le même `:id`, une entité supprimée est retirée. Il ne modifie jamais le dépôt sur place.
 
 ### Buts
 
@@ -844,8 +845,8 @@ Le dépôt vide, avant toute inscription : `empty-repository`. Une inscription r
 ### Définition
 
 Une **action** est ce que quelqu'un fait dans agora. C'est une fonction pure du dépôt, de
-qui agit (`by`) et de ses paramètres, qui renvoie ses changements : ce qu'elle crée et ce
-qu'elle modifie.
+qui agit (`by`) et de ses paramètres, qui renvoie ses changements : ce qu'elle crée, modifie et
+supprime.
 
 ```clojure
 (f repository by parameters) ;=> {:created {:persons [...]} :changed {:publications [...]}}
