@@ -4,3 +4,7 @@
 
 - Français : [Le domaine](Agora-domain-fr) · [Concepts](Agora-concepts-fr) · [Actions](Agora-actions-fr) · [Règles](Agora-rules-fr)
 - English: [The domain](Agora-domain-en) · [Concepts](Agora-concepts-en) · [Actions](Agora-actions-en) · [Rules](Agora-rules-en)
+
+### Automaton
+
+- Français : [Document de conception](Automaton-conception-fr)
