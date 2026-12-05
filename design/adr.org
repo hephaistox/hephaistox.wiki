@@ -1,66 +1,9 @@
 #+title: ADR
 
-|--------------+------------------------------------------------------------------------------------------------------------|
-| Title        | 001 - Domain code is in cljc                                                                               |
-|--------------+------------------------------------------------------------------------------------------------------------|
-| Status       | Implemented                                                                                                |
-|--------------+------------------------------------------------------------------------------------------------------------|
-| Context      | The technical stack is a detail of what Hephaistox sell.                                                   |
-|              | It doesn't mean it is not important, but most of development value is indenpendant from any IT technology. |
-|              | DDD and hexagonal architecture principles.                                                                 |
-|--------------+------------------------------------------------------------------------------------------------------------|
-| Decision     | Everything but technology dependant code is in cljc files, available whatever the platform.                |
-|--------------+------------------------------------------------------------------------------------------------------------|
-| Rationale    | It helps the separation of concern                                                                         |
-|--------------+------------------------------------------------------------------------------------------------------------|
-| Consequences | * Each technology has a wrapper in a specific namespace                                                    |
-|              | * Cust apps should not directly be dependant of a technology                                               |
-|              | * automatons are gathering technologies                                                                    |
-|--------------+------------------------------------------------------------------------------------------------------------|
+Hephaistox architecture decisions are no longer kept on this page: they live in the Specy models, next to the code. The former ADRs are constraints of the [[https://github.com/hephaistox/auto-build/blob/main/specy/auto_build.prd][auto-build product file]]:
 
+- 001 - Domain code is in cljc: constraint « Code de domaine en cljc »
+- 002 - Documentation should be as close as possible from the usage: constraint « Aide au plus près de l'usage »
+- 003 - Projects define their own CICD tasks: constraint « Tâches assemblées par chaque projet »
 
-|--------------+-------------------------------------------------------------------------------------------------------------------|
-| Title        | 002 - Documentation should be as close as possible from the usage                                                 |
-|--------------+-------------------------------------------------------------------------------------------------------------------|
-| Status       | Implemented                                                                                                       |
-|--------------+-------------------------------------------------------------------------------------------------------------------|
-| Rationale    | - An apart documentation implies a supplementary effort to read it.                                               |
-|              | - And misalignment.                                                                                               |
-|              | - In the tasks, at runtime, we exactly know the context and can tell exactly what's interesting for the end user. |
-|--------------+-------------------------------------------------------------------------------------------------------------------|
-| Decision     | In cli, when an error or a suspicion happens when calling a task, it displays what's wrong and how to fix it.     |
-|--------------+-------------------------------------------------------------------------------------------------------------------|
-| Consequences | Tasks are printing errors, suggestions                                                                            |
-|--------------+-------------------------------------------------------------------------------------------------------------------|
-
-
-|--------------+---------------------------------------------------------------------------------------------------------|
-| Title        | 003 - Projects define their own CICD tasks                                                              |
-|--------------+---------------------------------------------------------------------------------------------------------|
-| Status       | Implemented                                                                                             |
-|--------------+---------------------------------------------------------------------------------------------------------|
-| Rationale    | The technologies are in automatons. Most probably all automatons's technology are not known in advance. |
-|--------------+---------------------------------------------------------------------------------------------------------|
-| Decision     | Each project assemble its tasks.                                                                        |
-|--------------+---------------------------------------------------------------------------------------------------------|
-| Consequences | - monorepo has features to copy files and data                                                          |
-|              | - tasks are build in `bb.edn`, they define project parameters (hardcoded or cli parameters)             |
-|              | - high level features are available in `auto-build` to ease task building                               |
-|--------------+---------------------------------------------------------------------------------------------------------|
-
-
-|--------------+-------------|
-| Title        | XXX -       |
-|--------------+-------------|
-| Status       | Implemented |
-|--------------+-------------|
-| Context      |             |
-|--------------+-------------|
-| Rationale    |             |
-|--------------+-------------|
-| Decision     |             |
-|--------------+-------------|
-| Consequences |             |
-|              |             |
-|--------------+-------------|
-
+The API documentation of each version of auto-build, [[https://hephaistox.github.io/auto-build/][on GitHub Pages]], also renders these models as pages.
