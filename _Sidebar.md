@@ -7,4 +7,4 @@
 
 ### Automaton
 
-- Français : [Document de conception](Automaton-conception-fr)
+- Français : [Document de conception](Automaton-conception-fr) · [Licences](Automaton-licences-fr)
