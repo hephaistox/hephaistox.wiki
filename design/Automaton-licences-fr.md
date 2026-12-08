@@ -23,7 +23,7 @@ Principe : une **brique d'infra** doit accorder au moins autant de droits que ce
 ## Notes
 
 - **EPL-2.0** : activer l'option « Secondary License » GPL/AGPL pour la compatibilité avec les composants d'optimisation en AGPL (notice à faire valider par un juriste).
-- **Double licence** : arm ouvert AGPL-3.0 (dissuasif pour un usage fermé) + licence commerciale payante (`COMMERCIAL.md`, à finaliser avec un juriste).
+- **Double licence** : volet ouvert AGPL-3.0 (dissuasif pour un usage fermé) + licence commerciale payante (`COMMERCIAL.md`, à finaliser avec un juriste).
 - **Applications** : dépôts publics pour la seule transparence ; la publication n'accorde aucune licence.
 - **Re-licenciement** : seul détenteur des droits (aucun contributeur humain extérieur), donc libre ; les versions déjà publiées restent sous leur ancienne licence.
 - Chaque changement est proposé par PR, non fusionné tant qu'il n'est pas validé.
