@@ -15,9 +15,9 @@ Principe : une **brique d'infra** doit accorder au moins autant de droits que ce
 | auto-js (JobShop) | Composant d'optimisation | Double licence : AGPL-3.0 + commerciale |
 | auto-sim | Composant d'optimisation | Double licence : AGPL-3.0 + commerciale |
 | landing | Application | Propriétaire (tous droits réservés) |
-| box63 | Application | Propriétaire |
-| escaliers-blues | Application | Propriétaire |
-| himalaya | Application | Propriétaire |
+| box63 | Application | Propriétaire (tous droits réservés) |
+| escaliers-blues | Application | Propriétaire (tous droits réservés) |
+| himalaya | Application | Propriétaire (tous droits réservés) |
 | agora | Plateforme (à monétiser) | Propriétaire (tous droits réservés) |
 
 ## Notes
